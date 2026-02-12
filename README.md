@@ -42,7 +42,7 @@ run-shell ~/.tmux/plugins/tmux-marks/tmux-marks.tmux
 | Set mark | `prefix + m`, then letter | Mark current pane with a letter (a-z) |
 | Jump to mark | `` prefix + ` ``, then letter | Jump to the marked pane |
 | List marks | `prefix + M` | Show all marks in a popup table |
-| Delete mark | `prefix + C-m`, then letter | Delete a specific mark |
+| Delete mark | `prefix + D`, then letter | Delete a specific mark |
 
 ### Example workflow
 
@@ -60,7 +60,7 @@ All options are set via tmux options in `~/.tmux.conf`:
 set -g @marks-set-key 'm'       # Key to set a mark (default: m)
 set -g @marks-jump-key '`'      # Key to jump to a mark (default: `)
 set -g @marks-list-key 'M'      # Key to list marks (default: M)
-set -g @marks-delete-key 'C-m'  # Key to delete a mark (default: C-m)
+set -g @marks-delete-key 'D'    # Key to delete a mark (default: D)
 
 # Restrict allowed mark letters (default: a-z)
 set -g @marks-keys 'abcdefghijklmnopqrstuvwxyz'

@@ -15,7 +15,7 @@ SEGMENT="$CURRENT_DIR/scripts/marks_segment.sh"
 MARK_KEY=$(get_tmux_option "@marks-set-key" "m")
 JUMP_KEY=$(get_tmux_option "@marks-jump-key" '`')
 LIST_KEY=$(get_tmux_option "@marks-list-key" "M")
-DELETE_KEY=$(get_tmux_option "@marks-delete-key" "C-m")
+DELETE_KEY=$(get_tmux_option "@marks-delete-key" "D")
 PERSIST=$(get_tmux_option "@marks-persist" "on")
 
 # ---- Register keybindings ----
