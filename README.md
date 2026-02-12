@@ -87,9 +87,10 @@ set -g @marks-debug 'off'
 
 | Binding | tmux Default | Notes |
 |---------|-------------|-------|
-| `prefix + m` | `select-pane -m` (mark for swap) | Overridden — use `@marks-set-key` to remap |
-| `prefix + M` | `select-pane -M` (unmark) | Overridden — use `@marks-list-key` to remap |
-| `` prefix + ` `` | None (unbound by default) | Use `@marks-jump-key` to remap |
+| `prefix + m` | `select-pane -m` — mark pane for `join-pane`/`swap-pane` targeting | Overridden — use `@marks-set-key` to remap |
+| `prefix + M` | `select-pane -M` — clear the swap mark set by `prefix + m` | Overridden — use `@marks-list-key` to remap |
+| `` prefix + ` `` | Unbound by default | Use `@marks-jump-key` to remap |
+| `prefix + D` | `choose-client` — interactive client picker (rarely used) | Overridden — use `@marks-delete-key` to remap |
 
 ## Requirements
 
