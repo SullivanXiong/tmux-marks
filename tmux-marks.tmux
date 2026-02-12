@@ -37,8 +37,7 @@ tmux bind-key "$DELETE_KEY" command-prompt -1 -p "(del mark)" \
 
 # ---- Inject marks segment into window-status-format ----
 
-SEGMENT_INACTIVE="#($SEGMENT '#{window_id}' inactive)"
-SEGMENT_ACTIVE="#($SEGMENT '#{window_id}' active)"
+SEGMENT_CALL="#($SEGMENT '#{window_id}')"
 
 inject_before_window_name() {
     local fmt="$1"
@@ -67,8 +66,8 @@ inject_before_window_name() {
 fmt="$(tmux show-option -gqv window-status-format)"
 cur="$(tmux show-option -gqv window-status-current-format)"
 
-new_fmt="$(inject_before_window_name "$fmt" "${SEGMENT_INACTIVE} ")"
-new_cur="$(inject_before_window_name "$cur" "${SEGMENT_ACTIVE} ")"
+new_fmt="$(inject_before_window_name "$fmt" "${SEGMENT_CALL} ")"
+new_cur="$(inject_before_window_name "$cur" "${SEGMENT_CALL} ")"
 
 tmux set-option -gq window-status-format "$new_fmt"
 tmux set-option -gq window-status-current-format "$new_cur"

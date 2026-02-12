@@ -1,50 +1,31 @@
-#!/usr/bin/env bash
+#!/bin/sh
 #
-# tmux-marks: jump to a marked pane
+# tmux-marks: jump to a marked pane (hot path — no helpers sourced)
 # Usage: jump_mark.sh <letter>
 #
-set -euo pipefail
+# Optimized for speed: 2 tmux calls in the success case
+# (show-option + switch-client), no helpers.sh overhead.
+#
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/helpers.sh"
+VALUE=$(tmux show-option -gqv "@marks-pane-$1" 2>/dev/null)
 
-LETTER="${1:-}"
+# Mark not set
+[ -z "$VALUE" ] && { tmux display-message "tmux-marks: mark '$1' not set" 2>/dev/null; exit 0; }
 
-if [ -z "$LETTER" ]; then
-    exit 0
-fi
-
-if ! validate_mark_letter "$LETTER"; then
-    display_message "tmux-marks: invalid mark '$LETTER'"
-    exit 0
-fi
-
-VALUE="$(get_mark_option "$LETTER")"
-
-if [ -z "$VALUE" ]; then
-    display_message "tmux-marks: mark '$LETTER' not set"
-    exit 0
-fi
-
-# Parse: pane_id|session:window.pane|window_name|pane_path
+# Extract pane_id (everything before first |)
 PANE_ID="${VALUE%%|*}"
 
-debug_log "Jump to mark '$LETTER' -> pane $PANE_ID"
+# Try direct pane_id jump — handles cross-session
+tmux switch-client -t "$PANE_ID" 2>/dev/null && exit 0
+tmux select-pane -t "$PANE_ID" 2>/dev/null && exit 0
 
-# Strategy 1: direct pane_id jump (most reliable, works cross-session)
-if pane_exists "$PANE_ID"; then
-    tmux switch-client -t "$PANE_ID" 2>/dev/null || \
-        tmux select-pane -t "$PANE_ID" 2>/dev/null || true
-    exit 0
-fi
+# Fallback: try stored session:window.pane address
+ADDR=$(echo "$VALUE" | cut -d'|' -f2)
+tmux switch-client -t "$ADDR" 2>/dev/null && exit 0
 
-# Strategy 2: try stored address as fallback
-STORED_ADDRESS="$(echo "$VALUE" | cut -d'|' -f2)"
-if tmux switch-client -t "$STORED_ADDRESS" 2>/dev/null; then
-    exit 0
-fi
-
-# Pane is gone — mark stays until explicitly deleted
-display_message "tmux-marks: mark '$LETTER' pane gone (was ${STORED_ADDRESS})"
-
+# Pane is gone — auto-cleanup
+tmux set-option -gu "@marks-pane-$1" 2>/dev/null
+tmux display-message "tmux-marks: mark '$1' cleaned up (pane gone)" 2>/dev/null
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+"$SCRIPT_DIR/persist_save.sh" >/dev/null 2>&1 &
 exit 0

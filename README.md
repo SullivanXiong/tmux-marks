@@ -71,10 +71,6 @@ set -g @marks-persist 'on'
 # Use popup for mark listing, falls back to display-message (default: on)
 set -g @marks-list-popup 'on'
 
-# Status segment colors
-set -g @marks-segment-style-active 'fg=white,bold'
-set -g @marks-segment-style-inactive 'fg=colour244'
-
 # Debug logging to /tmp/tmux-marks-debug.log (default: off)
 set -g @marks-debug 'off'
 ```
