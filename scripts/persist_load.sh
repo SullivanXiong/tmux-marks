@@ -18,14 +18,6 @@ if [ ! -f "$MARKS_FILE" ]; then
     exit 0
 fi
 
-# Check file age
-MAX_AGE=$(get_tmux_option "@marks-persist-max-age" "604800")
-AGE=$(file_age_seconds "$MARKS_FILE")
-if [ "$AGE" -gt "$MAX_AGE" ]; then
-    debug_log "Persisted marks too old (${AGE}s > ${MAX_AGE}s), skipping"
-    exit 0
-fi
-
 # Build lookup of current panes
 # Key: session|window_name|path  Value: pane_id
 ALL_PANES="$(tmux list-panes -a -F '#{pane_id}	#{session_name}	#{window_name}	#{pane_current_path}' 2>/dev/null)" || exit 0

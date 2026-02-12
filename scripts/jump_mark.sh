@@ -44,19 +44,7 @@ if tmux switch-client -t "$STORED_ADDRESS" 2>/dev/null; then
     exit 0
 fi
 
-# Pane is gone
+# Pane is gone — mark stays until explicitly deleted
 display_message "tmux-marks: mark '$LETTER' pane gone (was ${STORED_ADDRESS})"
-
-# Auto-cleanup stale mark
-CLEANUP=$(get_tmux_option "@marks-auto-cleanup" "on")
-if [ "$CLEANUP" = "on" ]; then
-    delete_mark_option "$LETTER"
-    debug_log "Auto-cleaned stale mark '$LETTER'"
-
-    PERSIST=$(get_tmux_option "@marks-persist" "on")
-    if [ "$PERSIST" = "on" ]; then
-        "$SCRIPT_DIR/persist_save.sh" &
-    fi
-fi
 
 exit 0

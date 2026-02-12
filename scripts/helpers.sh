@@ -99,21 +99,3 @@ display_message() {
     local message="$1"
     tmux display-message "$message" 2>/dev/null || true
 }
-
-# ---- Cross-Platform Utilities ----
-
-file_age_seconds() {
-    local file="$1"
-    if [ ! -e "$file" ]; then
-        echo "-1"
-        return
-    fi
-    local now file_time
-    now=$(date +%s)
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        file_time=$(stat -f %m "$file" 2>/dev/null || echo "0")
-    else
-        file_time=$(stat -c %Y "$file" 2>/dev/null || echo "0")
-    fi
-    echo $((now - file_time))
-}

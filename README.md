@@ -5,12 +5,11 @@ Vim-style pane marks for tmux. Mark panes with letter keys and jump to them inst
 ## Features
 
 - **Set marks** on any pane with `prefix + m + {letter}` (like vim's `ma`)
-- **Jump to marks** with `prefix + ' + {letter}` (like vim's `'a`)
+- **Jump to marks** with `` prefix + ` + {letter} `` (like vim's `` `a ``)
 - **Cross-session** jumps — marks work across all tmux sessions
 - **Per-window status** — window tabs show which marks are in that window (`a:c:`)
 - **Persistence** — marks survive tmux server restarts via heuristic pane matching
 - **List all marks** in a popup table with `prefix + M`
-- **Auto-cleanup** — stale marks (closed panes) are removed automatically
 
 ## Installation
 
@@ -68,10 +67,6 @@ set -g @marks-keys 'abcdefghijklmnopqrstuvwxyz'
 
 # Persistence across server restarts (default: on)
 set -g @marks-persist 'on'
-set -g @marks-persist-max-age '604800'  # Max age in seconds (default: 7 days)
-
-# Auto-delete marks when their pane is gone (default: on)
-set -g @marks-auto-cleanup 'on'
 
 # Use popup for mark listing, falls back to display-message (default: on)
 set -g @marks-list-popup 'on'
