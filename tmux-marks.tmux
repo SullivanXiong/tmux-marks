@@ -31,7 +31,7 @@ tmux bind-key "$JUMP_KEY" command-prompt -1 -p "(jump)" \
 # List marks: prefix + M
 tmux bind-key "$LIST_KEY" run-shell "$CURRENT_DIR/scripts/list_marks.sh"
 
-# Delete mark: prefix + C-m, then single keypress for letter
+# Delete mark: prefix + D, then single keypress for letter
 tmux bind-key "$DELETE_KEY" command-prompt -1 -p "(del mark)" \
     "run-shell '$CURRENT_DIR/scripts/delete_mark.sh \"%%\"'"
 
